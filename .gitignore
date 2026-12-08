@@ -1,0 +1,9 @@
+node_modules/
+dist/
+worker/embedded.mjs
+.env*
+!.env.example
+*.log
+.netlify/
+
+.secrets/
