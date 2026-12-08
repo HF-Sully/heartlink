@@ -1,0 +1,27 @@
+name: Reproducible bug / 可复现问题
+description: Report an application problem without sharing private account data.
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - Offline story / 无模型剧情
+        - Vidu S2 hosted API
+        - S3 Director protocol mapping / 无推理协议测试
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and expected / observed behavior
+      description: Include character, script, browser and elapsed time. Remove account identifiers, tokens, video of yourself and private chat.
+    validations:
+      required: true
+  - type: textarea
+    id: timing
+    attributes:
+      label: Timing evidence
+      description: Separate connection setup, text transcript arrival and media playback. State model, hosting and test date.
