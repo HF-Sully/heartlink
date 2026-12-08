@@ -1,0 +1,16 @@
+import {onShutdown} from '@netlify/server';
+import {getConnectionString} from '@netlify/database';
+import pg from 'pg';
+import {makeServer} from '../../server/node.mjs';
+import {createRealtimeAccess,createUnlimitedAccess} from '../../server/access.mjs';
+import {createAuth} from '../../server/auth.mjs';
+import {createQuota,limitsFrom} from '../../server/quota.mjs';
+const pool=new pg.Pool({connectionString:getConnectionString(),max:6,idleTimeoutMillis:30000,connectionTimeoutMillis:5000});
+const baseURL=process.env.HEARTLINK_PUBLIC_URL||process.env.URL;
+if(!baseURL)throw new Error('Set HEARTLINK_PUBLIC_URL to this deployment URL');
+const accounts=createAuth({pool,secret:process.env.BETTER_AUTH_SECRET,baseURL,secure:true});
+const quota=createQuota(pool,limitsFrom(process.env));
+const env={VIDU_API_KEY:process.env.VIDU_API_KEY||''};
+const server=makeServer({env,user:accounts.user,authRoute:accounts.route,quota,realtimeAccess:createRealtimeAccess(pool),unlimitedAccess:createUnlimitedAccess(pool)});
+onShutdown(async()=>{await server.closeLiveSockets();await pool.end();});
+export default server;
