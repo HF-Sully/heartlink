@@ -1,0 +1,13 @@
+name: Feature / 新玩法建议
+description: Suggest a character interaction, scenario or integration improvement.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What user interaction should improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior and how to verify it
