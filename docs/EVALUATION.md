@@ -11,3 +11,5 @@ Use an authorized portrait and a documented S3 variant/GPU setup. Record setup t
 ## Community export verification · 2026-12-07
 
 The independent community source package built successfully and passed **39/39** tests, including two S3 protocol-mapping tests. Tests used synthetic identities, an isolated temporary PostgreSQL database and mocked provider services. Browser QA completed a six-goal Lin Zhi story, unlocked the title, restored progress after reload, and verified local draft copying and separate upstream/app feedback links. No production accounts or S3 inference were used in these checks.
+
+Local account tests use a single-connection PGlite fallback, which has one backend and cannot isolate concurrent socket transactions. CI runs the account concurrency test with four connections against a dedicated PostgreSQL 16 service, creating and removing a unique test schema. Provider calls remain mocked.
