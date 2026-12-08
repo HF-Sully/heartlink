@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Play Heartlink and leave app feedback
+    url: https://huggingface.co/spaces/sullyHF/heartlink/discussions/1
+    about: Try the no-login story demo and discuss your experience.
+  - name: Official Vidu S3 source
+    url: https://github.com/shengshu-ai/Vidu-S3
+    about: Model-engine issues belong upstream; app-specific issues belong here.
+  - name: Official model community
+    url: https://huggingface.co/GensPI/Vidu-S3/discussions
+    about: Discuss the released S3 models and examples.
