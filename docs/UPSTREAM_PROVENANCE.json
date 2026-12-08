@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "revision": "df02c13508819fb9b27e9189d69c2d3f3018e5c9",
+  "review": "App-layer fields and messages only. No S3 inference executed.",
+  "files": {
+    "director/service/api_contract.py": {
+      "sha256": "feb11af9739c44d31ddb84bcf122f6893704a4ff4c97071df70e64735ea34f98",
+      "bytes": 18330,
+      "url": "https://github.com/shengshu-ai/Vidu-S3/blob/df02c13508819fb9b27e9189d69c2d3f3018e5c9/director/service/api_contract.py"
+    },
+    "director/service/browser_protocol.py": {
+      "sha256": "0487cfa1645ab94ea5a56e1690158dba270a437fe5dbf66b0d3dad93bb7d413a",
+      "bytes": 34671,
+      "url": "https://github.com/shengshu-ai/Vidu-S3/blob/df02c13508819fb9b27e9189d69c2d3f3018e5c9/director/service/browser_protocol.py"
+    }
+  }
+}
